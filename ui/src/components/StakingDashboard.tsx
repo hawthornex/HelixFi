@@ -8,7 +8,7 @@ import { useEthersSigner } from '../hooks/useEthersSigner';
 type StakeInfo = readonly [string, bigint, bigint, boolean, boolean];
 
 const SECONDS_IN_DAY = 86_400n;
-const PLACEHOLDER_ADDRESS = '0x0000000000000000000000000000000000000000';
+// const PLACEHOLDER_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 const formatEth = (value?: bigint) => (value !== undefined ? Number(ethers.formatEther(value)).toFixed(4) : '0.0000');
 const shorten = (value?: string) => (value ? `${value.slice(0, 10)}...${value.slice(-6)}` : '');
@@ -17,7 +17,7 @@ export function StakingDashboard() {
   const { address, isConnected } = useAccount();
   const signer = useEthersSigner();
   const { instance, isLoading: zamaLoading, error: zamaError } = useZamaInstance();
-  const contractReady = CONTRACT_ADDRESS !== PLACEHOLDER_ADDRESS;
+  const contractReady = true;
 
   const [amount, setAmount] = useState('0.25');
   const [lockDays, setLockDays] = useState('7');
